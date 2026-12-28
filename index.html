@@ -1,59 +1,339 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sérgio Souza Costa</title>
-<meta name="description" content="Associate Professor of Computer Engineering at UFMA. Links to research, teaching and side projects.">
-<style>
-  :root { --bg:#fafaf8; --text:#1d2327; --muted:#5d686f; --line:#dfe3e1; --accent:#1565c0; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#14181b; --text:#e7eaec; --muted:#9aa5ac; --line:#2c3338; --accent:#7ab8f5; }
-  }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width:38rem; margin:0 auto; padding:3.5rem 1.25rem; }
-  h1 { font-size:2rem; line-height:1.2; margin:0 0 .25rem; }
-  h2 { font-size:.95rem; color:var(--muted); margin:2.5rem 0 0; padding-bottom:.4rem; border-bottom:1px solid var(--line); }
-  p { margin:.6rem 0; }
-  .muted { color:var(--muted); }
-  a { color:var(--accent); text-underline-offset:3px; }
-  ul { list-style:none; padding:0; margin:0; }
-  li { padding:.9rem 0; border-bottom:1px solid var(--line); }
-  li a { font-weight:600; }
-  li span { display:block; color:var(--muted); font-size:.95rem; }
-  footer { margin-top:2.5rem; font-size:.95rem; }
-  footer a { display:inline-block; margin-right:1rem; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Sérgio Souza Costa — software development, computer science, technology and lifelong learning.">
+  <title>Sérgio Costa — Computing, Software & Knowledge</title>
+  <script>
+    try {
+      const theme = localStorage.getItem('sc-theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch (_) {}
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f8f8f5;
+      --surface: #fff;
+      --text: #202720;
+      --muted: #536158;
+      --line: #dce1da;
+      --accent: #206b53;
+      --accent-bg: #e7efe8;
+      --focus: #206b53;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        color-scheme: dark;
+        --bg: #141b19;
+        --surface: #1c2723;
+        --text: #e9f0eb;
+        --muted: #a7b7ad;
+        --line: #35443c;
+        --accent: #8ad5b5;
+        --accent-bg: #243c32;
+        --focus: #8ad5b5;
+      }
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #141b19;
+      --surface: #1c2723;
+      --text: #e9f0eb;
+      --muted: #a7b7ad;
+      --line: #35443c;
+      --accent: #8ad5b5;
+      --accent-bg: #243c32;
+      --focus: #8ad5b5;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-underline-offset: .22em; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
+    button { font: inherit; color: inherit; }
+    .wrap { width: min(100% - 3rem, 960px); margin-inline: auto; }
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 750;
+      letter-spacing: -.04em;
+      white-space: nowrap;
+    }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1.35rem; }
+    .nav-links a { font-size: .88rem; color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--accent); }
+    .theme-toggle {
+      cursor: pointer;
+      font-size: .8rem;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: .4rem .7rem;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+    .hero { padding: clamp(3rem, 9vw, 6rem) 0 clamp(3rem, 7vw, 4.75rem); max-width: 810px; }
+    .intro { color: var(--accent); font-weight: 650; font-size: 1.05rem; margin: 0 0 .8rem; }
+    h1 {
+      font-size: clamp(2.75rem, 7.5vw, 5.1rem);
+      font-weight: 720;
+      line-height: 1.04;
+      letter-spacing: -.065em;
+      margin: 0 0 1.4rem;
+      text-wrap: balance;
+    }
+    .hero-copy { font-size: clamp(1.05rem, 2vw, 1.23rem); color: var(--muted); max-width: 640px; margin: 0; }
+    .motto { color: var(--accent); font-weight: 650; margin: 1.65rem 0 0; }
+    section { border-top: 1px solid var(--line); padding: 2.6rem 0 3rem; scroll-margin-top: 1rem; }
+    h2 { font-size: 1.6rem; letter-spacing: -.035em; margin: 0 0 1.3rem; line-height: 1.25; }
+    h3 { font-size: 1.065rem; letter-spacing: -.02em; margin: 0 0 .3rem; line-height: 1.35; }
+    p { margin: .65rem 0; }
+    .muted { color: var(--muted); }
+    .interests {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .85rem;
+    }
+    .interest {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.35rem;
+      background: var(--surface);
+    }
+    .interest p { font-size: .94rem; color: var(--muted); margin: 0; }
+    .projects { display: grid; gap: .75rem; }
+    .project {
+      display: grid;
+      grid-template-columns: 46px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.2rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .project:hover { border-color: var(--accent); }
+    .project:focus-visible { outline-offset: 3px; }
+    .project-symbol {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: .95rem;
+      font-weight: 700;
+    }
+    .project h3 { margin: 0 0 .15rem; }
+    .project p { font-size: .9rem; line-height: 1.5; color: var(--muted); margin: 0; }
+    .arrow { color: var(--accent); font-size: 1rem; }
+    .writing {
+      display: block;
+      color: var(--text);
+      text-decoration: none;
+      padding: .4rem 0;
+    }
+    .writing:hover h3 { color: var(--accent); }
+    .writing time { color: var(--muted); font-size: .82rem; }
+    .writing h3 { margin: .4rem 0; font-size: 1.2rem; }
+    .writing p { margin: .3rem 0; font-size: .95rem; color: var(--muted); }
+    .about { max-width: 730px; }
+    .about p { line-height: 1.75; }
+    .about .links { margin-top: 1.2rem; display: flex; gap: .8rem 1.25rem; flex-wrap: wrap; font-size: .92rem; }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 1.75rem 0 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: var(--muted);
+      font-size: .85rem;
+    }
+    footer .links { display: flex; flex-wrap: wrap; gap: .65rem 1rem; }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+    @media (max-width: 620px) {
+      .wrap { width: calc(100% - 2rem); }
+      .nav { min-height: 0; padding: 1.1rem 0; align-items: flex-start; gap: .8rem; flex-wrap: wrap; }
+      .nav-links { gap: .8rem; }
+      .hero { padding-top: 3rem; }
+      .interests { grid-template-columns: 1fr; }
+      .project { grid-template-columns: 38px minmax(0, 1fr) auto; gap: .75rem; padding: .9rem; }
+      .project-symbol { width: 38px; height: 38px; font-size: .82rem; }
+      section { padding: 2rem 0 2.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
 </head>
-<body>
-<main>
-  <header>
-    <h1>Sérgio Souza Costa</h1>
-    <p class="muted">Associate Professor of Computer Engineering at UFMA · São Luís, Brazil</p>
-    <p>I lead the LambdaGeo research group. I work on reproducible spatial simulation, land-change modelling, and the open software and data behind it.</p>
-  </header>
+<body id="top">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top">Sérgio Costa<span>.</span></a>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#writing">Writing</a>
+        <a href="#about">About</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme" hidden>Dark mode</button>
+      </div>
+    </nav>
 
-  <h2>Research and teaching</h2>
-  <ul>
-    <li><a href="https://lambdageo.github.io/people/sergio-costa/">Academic profile</a><span>Bio, research areas and publications.</span></li>
-    <li><a href="https://lambdageo.ufma.br">LambdaGeo</a><span>Research group in spatial computing, geotechnologies and Linked Data.</span></li>
-    <li><a href="https://dissmodel.github.io">DisSModel</a><span>Python ecosystem for spatial simulation and land-change modelling.</span></li>
-    <li><a href="https://lambdageo-edu.github.io">LambdaGeo Edu</a><span>Open course materials, in Portuguese.</span></li>
-  </ul>
+    <main>
+      <header class="hero">
+        <p class="intro">Hi, I'm Sérgio Costa.</p>
+        <h1>Driven by<br>curiosity.</h1>
+        <p class="hero-copy">I love computing, exploring technology, building software and sharing knowledge. I'm always curious about how things work and what we can create with them.</p>
+        <p class="motto">Learn. Build. Share.</p>
+      </header>
 
-  <h2>Hobby projects</h2>
-  <ul>
-    <li><a href="https://profsergiocosta.github.io/tldr-handbook/">The tlDR Engine Handbook</a><span>Building a DELTARUNE-style game in GameMaker. Work in progress.</span></li>
-  </ul>
+      <section aria-labelledby="interests-heading">
+        <h2 id="interests-heading">What interests me</h2>
+        <div class="interests">
+          <article class="interest">
+            <h3>Software engineering</h3>
+            <p>Designing applications, libraries and tools with thoughtful architecture and practical trade-offs.</p>
+          </article>
+          <article class="interest">
+            <h3>Programming languages</h3>
+            <p>Functional programming, language design, compilers and different ways of thinking about computation.</p>
+          </article>
+          <article class="interest">
+            <h3>Technology and experimentation</h3>
+            <p>Exploring AI, development tools and creative computing — sometimes simply for the joy of learning.</p>
+          </article>
+          <article class="interest">
+            <h3>Knowledge and open science</h3>
+            <p>Continuous learning, open-source software, reproducible research and accessible educational resources.</p>
+          </article>
+        </div>
+      </section>
 
-  <footer>
-    <a href="https://github.com/profsergiocosta">GitHub</a>
-    <a href="https://scholar.google.com/citations?user=ggu2II0AAAAJ&amp;hl=en">Google Scholar</a>
-    <a href="https://orcid.org/0000-0002-0232-4549">ORCID</a>
-    <a href="http://lattes.cnpq.br/2073311645132958">Lattes</a>
-    <a href="https://www.linkedin.com/in/profsergiocosta/">LinkedIn</a>
-  </footer>
-</main>
+      <section id="projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Selected work</h2>
+        <div class="projects">
+          <a class="project" href="https://profsergiocosta.github.io/cotidia/">
+            <span class="project-symbol" aria-hidden="true">C</span>
+            <div>
+              <h3>Cotidia</h3>
+              <p>An open-source learning companion for study, habits, reading notes and spaced repetition.</p>
+            </div>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="project" href="https://dissmodel.github.io/">
+            <span class="project-symbol" aria-hidden="true">DS</span>
+            <div>
+              <h3>DisSModel</h3>
+              <p>An open Python ecosystem for reproducible spatial simulation and scientific computing.</p>
+            </div>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="project" href="https://lambdageo.ufma.br/">
+            <span class="project-symbol" aria-hidden="true">λ</span>
+            <div>
+              <h3>LambdaGeo</h3>
+              <p>The research group I lead, connecting computing, geotechnologies and open science.</p>
+            </div>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="project" href="https://lambdageo-edu.github.io/">
+            <span class="project-symbol" aria-hidden="true">ED</span>
+            <div>
+              <h3>LambdaGeo Edu</h3>
+              <p>Open textbooks, practical tutorials and educational software, in Portuguese.</p>
+            </div>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="project" href="https://profsergiocosta.github.io/tldr-handbook/">
+            <span class="project-symbol" aria-hidden="true">TL</span>
+            <div>
+              <h3>The tlDR Engine Handbook</h3>
+              <p>Exploring game development and documenting the learning process with GameMaker. Work in progress.</p>
+            </div>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="writing" aria-labelledby="writing-heading">
+        <h2 id="writing-heading">Notes &amp; reflections</h2>
+        <a class="writing" href="https://lambdageo.ufma.br/blog/nao-codificar-outra-vez/">
+          <time datetime="2026-12-06">December 6, 2026 · Português</time>
+          <h3>Não codificar, outra vez? O que muda e o que fica ↗</h3>
+          <p>Reflections on software development, artificial intelligence and the enduring importance of design decisions.</p>
+        </a>
+      </section>
+
+      <section id="about" aria-labelledby="about-heading">
+        <h2 id="about-heading">A little about me</h2>
+        <div class="about">
+          <p>My journey with programming began in 1999 with Delphi. Since then, computing has been a constant source of curiosity, creativity and learning in my life.</p>
+          <p>I'm an Associate Professor of Computer Engineering at the Federal University of Maranhão (UFMA) in São Luís, Brazil. I hold MSc and PhD degrees in Applied Computing from INPE, where my work connected computer science and spatial modelling.</p>
+          <p>Today, I lead LambdaGeo, teach, develop open-source software and explore new ideas across different areas of computing. This is my personal space to bring those interests together.</p>
+          <div class="links">
+            <a href="https://lambdageo.ufma.br/people/sergio-costa/">Academic profile ↗</a>
+            <a href="https://github.com/profsergiocosta">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/profsergiocosta/">LinkedIn ↗</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Sérgio Souza Costa</span>
+      <div class="links">
+        <a href="https://github.com/profsergiocosta">GitHub</a>
+        <a href="https://scholar.google.com/citations?user=ggu2II0AAAAJ&amp;hl=en">Google Scholar</a>
+        <a href="https://orcid.org/0000-0002-0232-4549">ORCID</a>
+        <a href="http://lattes.cnpq.br/2073311645132958">Lattes</a>
+        <a href="https://www.linkedin.com/in/profsergiocosta/">LinkedIn</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.getElementById('theme-toggle');
+      const media = window.matchMedia('(prefers-color-scheme: dark)');
+      const currentTheme = () => root.dataset.theme || (media.matches ? 'dark' : 'light');
+      const updateLabel = () => {
+        const next = currentTheme() === 'dark' ? 'Light mode' : 'Dark mode';
+        button.textContent = next;
+        button.setAttribute('aria-label', 'Switch to ' + next.toLowerCase());
+      };
+      button.hidden = false;
+      updateLabel();
+      button.addEventListener('click', () => {
+        root.dataset.theme = currentTheme() === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('sc-theme', root.dataset.theme); } catch (_) {}
+        updateLabel();
+      });
+      if (media.addEventListener) media.addEventListener('change', updateLabel);
+    })();
+  </script>
 </body>
 </html>
