@@ -13,7 +13,7 @@ from pathlib import Path
 
 import yaml
 
-BLOG = "https://lambdageo.ufma.br"
+BLOG = "https://lambdageo.github.io"
 ARCHIVE = "https://lambdageo.github.io/blog/"
 AUTHORS = {"sergio souza costa", "sergio costa", "profsergiocosta"}
 INSTITUTIONAL = {
